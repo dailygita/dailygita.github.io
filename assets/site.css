@@ -389,3 +389,37 @@ h2 {
 @media (max-width: 520px) {
   .closing .illus-closing, .closing .illus-ph.illus-closing { aspect-ratio: 2 / 1; }
 }
+
+/* ---------- Gita Jayanti module (shown for a week either side of Gita Jayanti) ---------- */
+.jayanti-wrap { padding-top: clamp(12px, 2vw, 24px); }
+.jayanti {
+  position: relative; overflow: hidden;
+  background: var(--ink); color: var(--on-ink);
+  border-radius: calc(var(--radius) + 6px);
+  padding: clamp(24px, 4vw, 44px) clamp(24px, 4.5vw, 56px);
+  padding-right: clamp(24px, 22vw, 260px);
+}
+.jayanti-feather {
+  position: absolute; right: clamp(-24px, 2vw, 40px); top: 50%; transform: translateY(-50%) rotate(-12deg);
+  width: clamp(110px, 18vw, 200px); height: auto; opacity: 0.9; pointer-events: none;
+}
+.jayanti-label { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 600 0.8125rem/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+.jayanti-date { color: var(--on-ink); opacity: 0.7; font-weight: 500; }
+.jayanti-title { margin-top: 12px; max-width: 22ch; font: 500 clamp(1.6rem, 3.4vw, 2.5rem)/1.15 var(--serif); letter-spacing: -0.02em; }
+.jayanti-body { margin-top: 12px; max-width: 52ch; font: 400 clamp(1rem, 1.3vw, 1.125rem)/1.6 var(--serif); color: var(--on-ink); opacity: 0.88; }
+.jayanti-cta { margin-top: clamp(20px, 2.5vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.jayanti-btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px;
+  background: var(--gold); color: var(--ink); text-decoration: none; font: 600 1rem/1 var(--sans);
+}
+.jayanti-btn:hover { background: #F0D3A8; }
+.jayanti-more { color: var(--on-ink); text-decoration: none; font: 500 0.9375rem/1.4 var(--sans); border-bottom: 1.5px solid var(--gold); padding-bottom: 2px; }
+.jayanti-more:hover { color: var(--gold); }
+.jayanti :focus-visible { outline-color: var(--gold); }
+.lang-hi .jayanti-title { font-family: var(--deva); line-height: 1.4; letter-spacing: 0; }
+.lang-hi .jayanti-body { font-family: var(--deva); line-height: 1.85; }
+.lang-hi .jayanti-label { letter-spacing: 0; text-transform: none; font-size: 0.9375rem; }
+@media (max-width: 520px) {
+  .jayanti { padding-right: clamp(24px, 4.5vw, 56px); padding-top: 28px; }
+  .jayanti-feather { top: -14px; right: -18px; transform: rotate(-12deg); width: 96px; opacity: 0.35; }
+}

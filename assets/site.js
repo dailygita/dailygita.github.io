@@ -20,6 +20,21 @@
     });
   };
 
+  // ---- Gita Jayanti module: only for a week either side of the day ----
+  (() => {
+    const box = $('[data-jayanti]');
+    if (!box) return;
+    const now = new Date();
+    const fest = daily.fest.find((f) => f.name.en === 'Gita Jayanti');
+    const iso = fest && fest.dates[String(now.getFullYear())];
+    if (!iso) return box.remove();
+    const day = new Date(`${iso}T00:00:00`);
+    const diff = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - day) / 86400000);
+    if (diff < -7 || diff > 7) return box.remove();
+    const date = $('[data-jayanti-date]', box);
+    if (date) date.textContent = day.toLocaleDateString(cfg.dateLocale, { day: 'numeric', month: 'long' });
+  })();
+
   // ---- Today's verse: the same verse the app shows today (festival days included) ----
   const pad = (n) => String(n).padStart(2, '0');
   function todayId(d) {
